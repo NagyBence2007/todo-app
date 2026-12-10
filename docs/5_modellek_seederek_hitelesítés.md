@@ -1,3 +1,5 @@
+# Modellek, seederek és hitelesítés
+
 Fogalmak:
  - Modell: Az adatbázis rekordjait és kapcsolatait képviseli a php kódban.
  - Seeder: Ez példa adatokat hoz létre.
@@ -6,6 +8,8 @@ Fogalmak:
  - Polici: Egy modelhez tartozó jogosultsági szabályokat határoz meg.
  - Controller: Feldolgozza a kérést és választ ad.
  - Route: Az url és http metódust a controller művelethez rendeli.
+
+## 1. Modellek
 
 A modell felépítése:
  - use-ok
@@ -112,6 +116,8 @@ A modell felépítése:
 
  ```
 
+## 2. Seederek:
+
 Seederelés/seederek:
  - én állítom elő a mező értékeket, nem pedig magától
  - factory: nem én állítom elő, hanem valami gyár és ez megy bele majd az adatbázisba
@@ -174,8 +180,83 @@ Seeder meghívása:
 Seeder ellenőrzése:
  - a localhost:8081-és adminer-ben
 
+[!CAUTION]
 !!!Migráció és seedelés újra futtatása!!!:
  - `php artisan migrate:fresh --seed`
 
 Migráció ellenőrzés:
  - `php artisan migrate:status`
+
+## 3. Middleware és policy
+
+Middleware: útvonal védi az auth:sanctum-mal hitelesít, hogy az adott felhasználó elérheti-e az adott végpontot
+
+Policy: Az adott modellen végzett műveletet ellenőrzi, hogy például törölhet-e feladatot
+
+Példák:
+ - token nélkül valaki feladatot törölne: middleware
+ - normál user, más feladatát törölné: policy
+ - az admin, más feladatát törölné: policy
+ - normál user, az admin listát szeretné lekérni: middleware
+
+Middleware létrehozása:
+ - `php artisan make:middleware EnsureAdmin`
+
+Middle ware tartalma:
+```
+if (!$request->user() || !$request->user()->isAdmin()) {
+    return response()->json(['message' => 'Nincs hozzá jogod kisbarát.'], 403);
+}
+
+return $next($request);
+```
+
+Policy létrehozása:
+ - `php artisan make:policy TodoPolicy --model=Todo`
+
+TodoPolicy tartalma:
+```
+<?php
+
+namespace App\Policies;
+
+use App\Models\Todo;
+use App\Models\User;
+use Illuminate\Auth\Access\Response;
+
+class TodoPolicy
+{
+    public function before(User $user, string $ability): ?bool
+    {
+        if ($user->isAdmin()) {
+            return true;
+        }
+
+        return null;
+    }
+
+    /**
+     * Determine whether the user can view the model.
+     */
+    public function view(User $user, Todo $todo): bool
+    {
+        return $user->id === $todo->user_id;
+    }
+
+    /**
+     * Determine whether the user can update the model.
+     */
+    public function update(User $user, Todo $todo): bool
+    {
+        return $user->id === $todo->user_id;
+    }
+
+    /**
+     * Determine whether the user can delete the model.
+     */
+    public function delete(User $user, Todo $todo): bool
+    {
+        return $user->id === $todo->user_id;
+    }
+}
+```
