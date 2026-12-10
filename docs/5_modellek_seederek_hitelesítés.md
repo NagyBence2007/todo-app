@@ -17,7 +17,7 @@ A modell felépítése:
  <Todo modell>
 
  `
-     <?php
+    <?php
 
     namespace App\Models;
 
@@ -48,7 +48,7 @@ A modell felépítése:
  <User modell>
 
  `
-     <?php
+    <?php
 
     namespace App\Models;
 
@@ -139,10 +139,27 @@ Seeder létrehozása:
  `
 
 TodoSeeder létrehozása:
-
+ `
+  DB::transaction(function() {
+      $admin = User::where('email', 'admin@example.com')->firstOrFail();
+      $user = User::where('email', 'user@example.com')->firstOrFail();
+ 
+      Todo::firstOrCreate([
+          'user_id' => $admin->id,
+          'title' => 'Admin Task 1',
+      ]);
+ 
+      Todo::firstOrCreate([
+          'user_id' => $user->id,
+          'title' => 'User Task 1',
+      ]);
+  });
+ `
+ - A DB:transaction az atomizálást jelenti, tehát vagy az egész lefut vagy semmi, de működik ez nélkül is
+ - firstOrFail megkeresi az első illeszkedő rekordot vagy hibát ad ki
+ - firstOrCreate megkeresi a kapcsolt rekordot és csak uttána hoz létre új elemet
 
 DatabaseSeeder létrehozása:
-
  `
  $this->call([
      UserSeeder::class,
@@ -150,12 +167,12 @@ DatabaseSeeder létrehozása:
  `
 
 Seeder meghívása:
- `php artisan db:seed`
+ - `php artisan db:seed`
 
 Seeder ellenőrzése:
  - a localhost:8081-és adminer-ben
 
-Migráció és seedelés újra futtatása:
+!!!Migráció és seedelés újra futtatása!!!:
  - `php artisan migrate:fresh --seed`
 
 Migráció ellenőrzés:
