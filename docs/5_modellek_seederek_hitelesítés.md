@@ -184,6 +184,9 @@ Seeder ellenőrzése:
 !!!Migráció és seedelés újra futtatása!!!:
  - `php artisan migrate:fresh --seed`
 
+> [!CAUTION]
+> Piros figyelmeztető mező
+
 Migráció ellenőrzés:
  - `php artisan migrate:status`
 
