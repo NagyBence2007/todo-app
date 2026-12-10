@@ -123,7 +123,8 @@ Seeder létrehozása:
  - UserSeeder elkészítése
  - Parancs: `User::create([]);`
  - az asszociatív tömbben a feltöltendő mezőket, és azok mint kulcsokat és azok értékeit adjuk meg ilyen nyíllal (=>) elválesztva
- `
+
+ ```
  User::create([
      'name' => 'Admin Attila',
      'email' => 'admin@example.com',
@@ -136,10 +137,10 @@ Seeder létrehozása:
      'email' => 'user@example.com',
      'password' => 'userpw',
  ]);
- `
+ ```
 
 TodoSeeder létrehozása:
- `
+ ```
   DB::transaction(function() {
       $admin = User::where('email', 'admin@example.com')->firstOrFail();
       $user = User::where('email', 'user@example.com')->firstOrFail();
@@ -154,17 +155,18 @@ TodoSeeder létrehozása:
           'title' => 'User Task 1',
       ]);
   });
- `
+ ```
+
  - A DB:transaction az atomizálást jelenti, tehát vagy az egész lefut vagy semmi, de működik ez nélkül is
  - firstOrFail megkeresi az első illeszkedő rekordot vagy hibát ad ki
  - firstOrCreate megkeresi a kapcsolt rekordot és csak uttána hoz létre új elemet
 
 DatabaseSeeder létrehozása:
- `
+ ```
  $this->call([
      UserSeeder::class,
  ]);
- `
+ ```
 
 Seeder meghívása:
  - `php artisan db:seed`
