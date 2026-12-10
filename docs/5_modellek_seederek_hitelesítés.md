@@ -180,12 +180,9 @@ Seeder meghívása:
 Seeder ellenőrzése:
  - a localhost:8081-és adminer-ben
 
-[!CAUTION]
-!!!Migráció és seedelés újra futtatása!!!:
- - `php artisan migrate:fresh --seed`
-
 > [!CAUTION]
-> Piros figyelmeztető mező
+> !!!Migráció és seedelés újra futtatása!!!:
+> - `php artisan migrate:fresh --seed`
 
 Migráció ellenőrzés:
  - `php artisan migrate:status`
