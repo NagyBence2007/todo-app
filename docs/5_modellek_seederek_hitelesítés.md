@@ -16,7 +16,7 @@ A modell felépítése:
 
  <Todo modell>
 
- `
+ ```
     <?php
 
     namespace App\Models;
@@ -43,11 +43,11 @@ A modell felépítése:
         }
     }
 
- `
+ ```
 
  <User modell>
 
- `
+ ```
     <?php
 
     namespace App\Models;
@@ -110,7 +110,7 @@ A modell felépítése:
         }
     }
 
- `
+ ```
 
 Seederelés/seederek:
  - én állítom elő a mező értékeket, nem pedig magától
