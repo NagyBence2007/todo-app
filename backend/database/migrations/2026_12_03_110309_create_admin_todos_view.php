@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         DB::statement("
-            CREATE VIEW admin_todos_view AS
+            CREATE OR REPLACE VIEW admin_todos_view AS
                 SELECT u.name, u.email, t.title, t.description, t.completed
                 FROM users u
                 INNER JOIN todos t ON u.id = t.user_id;

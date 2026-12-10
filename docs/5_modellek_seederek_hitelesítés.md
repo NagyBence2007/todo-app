@@ -112,9 +112,51 @@ A modell felépítése:
 
  `
 
- Seederelés/seederek:
+Seederelés/seederek:
  - én állítom elő a mező értékeket, nem pedig magától
  - factory: nem én állítom elő, hanem valami gyár és ez megy bele majd az adatbázisba
  - seederelés: 2 opció amikor én töltöm fel, és amikor meghívom a factoryt
  - `php artisan make:seeder UserSeeder`
  - `php artisan make:seeder TodoSeeder`
+
+Seeder létrehozása:
+ - UserSeeder elkészítése
+ - Parancs: `User::create([]);`
+ - az asszociatív tömbben a feltöltendő mezőket, és azok mint kulcsokat és azok értékeit adjuk meg ilyen nyíllal (=>) elválesztva
+ `
+ User::create([
+     'name' => 'Admin Attila',
+     'email' => 'admin@example.com',
+     'password' => 'adminpw',
+     'role' => 'admin',
+ ]);
+ 
+ User::create([
+     'name' => 'User Ubul',
+     'email' => 'user@example.com',
+     'password' => 'userpw',
+ ]);
+ `
+
+TodoSeeder létrehozása:
+
+
+DatabaseSeeder létrehozása:
+
+ `
+ $this->call([
+     UserSeeder::class,
+ ]);
+ `
+
+Seeder meghívása:
+ `php artisan db:seed`
+
+Seeder ellenőrzése:
+ - a localhost:8081-és adminer-ben
+
+Migráció és seedelés újra futtatása:
+ - `php artisan migrate:fresh --seed`
+
+Migráció ellenőrzés:
+ - `php artisan migrate:status`
