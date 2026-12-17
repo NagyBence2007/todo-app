@@ -294,3 +294,42 @@ return Application::configure(basePath: dirname(__DIR__))
  - `php artisan make:controller Api/UserController --api`
  - `php artisan make:controller Api/UserController --api`
  - `php artisan make:controller Api/AuthController`
+
+AuthController elkészítése:
+
+```
+    public function register(Request $request)
+    {
+        $data = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|max:255|unique:users,email',
+            'password' => 'required|string|min:8|confirmed',
+        ]);
+
+        $user = User::create([
+            'name' => $data['name'] ,
+            'email' => $data['email'],
+            'password' => bcrypt($data['password']),
+        ]);
+
+        return response()->json([
+            'user' => $user,
+            'token' => $user->createToken('api')->plainTextToken,
+        ], 201);
+    }
+```
+
+Ehhez a függvényhez tartozó végpont létrehozása az api.php-ben:
+ - `use App\Http\Controllers\Api\AuthController;`
+ - `Route::post('/register', [AuthController::class, 'register']);`
+
+Javítások:
+ - User modelben:
+ - `use Laravel\Sanctum\HasApiTokens;`
+ - `use HasFactory, Notifiable, HasApiTokens`
+
+ - AuthControllerben:
+ - `use Laravel\Sanctum\PersonalAccessToken;`
+ - `use Illuminate\Support\Facade\Hash;`
+
+Végpont tesztelése postman-el
