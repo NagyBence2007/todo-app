@@ -352,36 +352,36 @@ Végpont tesztelése postman-el
         ```
 
  - login (POST):
-    - {{base_url}}/login
+ - {{base_url}}/login
 
-    - Headers:
-        - Accept | application/json
-        - Content-Type | application/json
+ - Headers:
+ - Accept | application/json
+ - Content-Type | application/json
     
-    - Body:
-        - raw
-        - ```
-        {
-          "email": "paimon@user.com",
-          "password": "foodforever123"
-        }
-        ```
+ - Body:
+ - raw
+ - ```
+ {
+   "email": "paimon@user.com",
+   "password": "foodforever123"
+ }
+ ```
 
- - me (GET):
-    - {{base_url}}/me
+me (GET):
+ - {{base_url}}/me
 
-    - Authorization:
-        - Bearer Token
+ - Authorization:
+ - Bearer Token
 
-    - Headers:
-        - Accept | application/json
-        - Content-Type | application/json
+ - Headers:
+ - Accept | application/json
+ - Content-Type | application/json
 
  - logout (POST):
-     - {{base_url}}/logout
+ - {{base_url}}/logout
 
-    - Authorization:
-        - Bearer Token
+ - Authorization:
+ - Bearer Token
 
 api.php:
  - `Route::post('/register', [AuthController::class, 'register']) -> middleware('throttle:10,1');`
