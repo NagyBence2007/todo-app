@@ -333,3 +333,97 @@ Javítások:
  - `use Illuminate\Support\Facade\Hash;`
 
 Végpont tesztelése postman-el
+ - register (POST):
+    - {{base_url}}/register
+
+    - Headers:
+        - Accept | application/json
+        - Content-Type | application/json
+    
+    - Body:
+        - raw
+        - ```
+        {
+          "name": "Boxy",
+          "email": "boxy@admin.com",
+          "password": "boxyadmin123",
+          "password_confirmation": "boxyadmin123"
+        }
+        ```
+
+ - login (POST):
+    - {{base_url}}/login
+
+    - Headers:
+        - Accept | application/json
+        - Content-Type | application/json
+    
+    - Body:
+        - raw
+        - ```
+        {
+          "email": "paimon@user.com",
+          "password": "foodforever123"
+        }
+        ```
+
+ - me (GET):
+    - {{base_url}}/me
+
+    - Authorization:
+        - Bearer Token
+
+    - Headers:
+        - Accept | application/json
+        - Content-Type | application/json
+
+ - logout (POST):
+     - {{base_url}}/logout
+
+    - Authorization:
+        - Bearer Token
+
+api.php:
+ - `Route::post('/register', [AuthController::class, 'register']) -> middleware('throttle:10,1');`
+ - `Route::post('/login', [AuthController::class, 'login']);`
+ - `Route::get('/me', [AuthController::class, 'me'])->middleware('auth:sanctum');`
+ - `Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:sanctum');`
+
+```
+    // user bejelentkezése
+    public function login(Request $request)
+    {
+        $credentials = $request->validate([
+            'email' => 'required|email',
+            'password' => 'required',
+        ]);
+
+        if (!auth()->attempt($credentials)) {
+            return response()->json(['message' => 'Invalid credentials'], 401);
+        }
+
+        $user = auth()->user();
+        return response()->json([
+            'user' => $user,
+            'token' => $user->createToken('api')->plainTextToken,
+        ]);
+    }
+```
+
+```
+    // user adatainak lekérése
+    public function me(Request $request)
+    {
+        return response()->json($request->user());
+    }
+```
+
+```
+    // user kijelentkezése
+    public function logout(Request $request)
+    {
+        $request->user()->currentAccessToken()->delete();
+
+        return response()->json(['message' => $request->user()->name . ' logged out successfully']);
+    }
+```
