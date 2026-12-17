@@ -360,7 +360,7 @@ Végpont tesztelése postman-el
     
  - Body:
  - raw
- - ```
+ ```
  {
    "email": "paimon@user.com",
    "password": "foodforever123"
